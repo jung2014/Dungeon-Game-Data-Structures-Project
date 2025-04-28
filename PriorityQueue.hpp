@@ -26,7 +26,8 @@ class PriorityQ
 
 public:
       PriorityQ();
-      PriorityQ(int capacity);
+      PriorityQ(int cap); 
+      ~PriorityQ(); 
       int parent(int index);
       int leftChild(int index);
       int rightChild(int index);
@@ -38,6 +39,7 @@ public:
       void insertElement(ItemInfo value);
       void print();
       bool isEmpty(){return currentSize==0;};
+      void deleteKey(string item); 
 
 };
 #endif

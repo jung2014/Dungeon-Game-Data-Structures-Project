@@ -1,12 +1,15 @@
 #include "enemy_graph.hpp"
 #include <iostream>
 
-EnemyGraph::EnemyGraph() {
+EnemyGraph::EnemyGraph() 
+{
 	return;
 }
 
-EnemyGraph::~EnemyGraph() {
-    for (auto entry : vertices) {
+EnemyGraph::~EnemyGraph() 
+{
+    for (auto entry : vertices) 
+    {
         delete entry.second;
     }
     vertices.clear();
@@ -118,10 +121,83 @@ void EnemyGraph::buildGraphFromFile(string fname)
 }
 
 /**
- *  Your implmentation should run a Dijkstra's search from the start vertext to the end
+ *  Your implmentation should run a Dijkstra's search from the start vertex to the end
  *   - Edges are labeled with character names, 
  *   - Edge weights will be the character's highest damage item
  */
 int EnemyGraph::findEasiestPath(HashTable ht) {
 	//TODO
+    if(vertices.empty() == true)
+    {
+        return -1;
+    }
+   
+    unordered_map<string,int> distances;
+    unordered_map<string,bool> visited;
+    string start = "start";
+    string end = "end";
+     
+
+    if(vertices.count(start) == 0 || vertices.count(end) == 0)
+    {
+        return -1;
+    }
+
+    for(auto& pair : vertices)
+    {
+        distances[pair.first] = INT_MAX;
+        visited[pair.first] = false;
+    }
+    distances[start] = 0;
+
+    while(true)
+    {
+        string current = "";
+        int minDistance = INT_MAX;
+        for(auto& pair : distances)
+        {
+            if(!visited[pair.first] && pair.second < minDistance)
+            {
+                minDistance = pair.second;
+                current = pair.first;
+            }
+        }
+        if(current == "")
+        {
+            break;
+        }
+        if(current == "end")
+        {
+            break;
+        }
+
+        visited[current] = true;
+        Vertex* currentV = vertices[current];
+
+        for(auto& neighbor : currentV->adjacent)
+        {
+            string neighborRoom = neighbor.v->id;
+
+            node* enemy = ht.searchCharacter(neighbor.enemy_id);
+            int weight = INT_MAX;
+            if(enemy != nullptr && !enemy->pq.isEmpty())
+            {
+                weight = enemy->pq.peek()->damage;
+            }
+
+            if(!visited[neighborRoom] && distances[current] + weight < distances[neighborRoom])
+            {
+                distances[neighborRoom] = distances[current] + weight;
+            }
+        }
+    }
+    if(distances[end] == INT_MAX)
+    {
+        return -1;
+    }
+    else
+    {
+        return distances[end];
+    }
 }
+

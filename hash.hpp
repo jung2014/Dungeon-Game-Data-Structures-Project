@@ -27,6 +27,8 @@ class HashTable
 public:
     HashTable(int bsize);  // Constructor
     
+    ~HashTable(); 
+
     void buildBulk(string fname);
     
     void insertItem(ItemInfo item);
@@ -41,7 +43,7 @@ public:
     
     void printTable();
 
-	void deleteEntry(string characterName);
+	void deleteEntry(string characterName, string itemName);
     
     
 };
